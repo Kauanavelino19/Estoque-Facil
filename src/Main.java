@@ -1,6 +1,6 @@
 /**
  Estoqye facil
- diferente que o controle de gasto, não confunda a main com outra main!
+ Diferente que o controle de gasto, não confunda a main com outra main!
 
  */
 
@@ -14,7 +14,7 @@ public class Main{
 
     //Menus
     public static void Menus(){
-       // Scanner teclado = new Scanner(System.in);
+        // Scanner teclado = new Scanner(System.in);
         int opcao;
 
         do{
@@ -36,7 +36,7 @@ public class Main{
             System.out.println("0 - Sair do sistema");
 
             System.out.println("========================================");
-            System.out.print("Escolha uma opção:");
+            System.out.print("Escolha uma opção: ");
             opcao = teclado.nextInt();
 
             switch (opcao){
@@ -48,7 +48,7 @@ public class Main{
                     break;
 
                 case 2:
-                    System.out.println("LISTANDO PRODUTOS");
+                    System.out.println("LISTANDO PRODUTOS: ");
 
                     listarProdutos();
 
@@ -128,8 +128,20 @@ public class Main{
         System.out.print("Categoria: ");
         String categoria = teclado.nextLine();
 
+        System.out.print("Preço de Compra: R$");
+        double precoCompra = teclado.nextDouble();
+
+        System.out.print("Preço de Venda: R$");
+        double precoVenda = teclado.nextDouble();
+
+        System.out.print("Quantidade do Produtos: ");
+        int quantidade = teclado.nextInt();
+
+        System.out.print("Estoque minima: ");
+        int estoqueMinimo = teclado.nextInt();
+
         CadastroDeProdutos produto = new CadastroDeProdutos(
-                codigo, nome, categoria, 0, 0, 0, 0
+                codigo, nome, categoria, precoCompra, precoVenda, quantidade, estoqueMinimo
         );
 
         // Armazenar o produto na lista
@@ -138,7 +150,21 @@ public class Main{
     }
 
     public static void listarProdutos(){
+        for(CadastroDeProdutos produto : produtos) {
+            if (produto.codigoProduto() > 0) {
+                System.out.println("========================================");
 
+                System.out.println("Código: " + produto.codigoProduto());
+                System.out.println("Produtos: " + produto.nome());
+                System.out.println("Tipo de categoria: " + produto.categoria());
+                System.out.println("Preço de compra: R$" + produto.precoCompra());
+                System.out.println("Preço de venda: R$" + produto.precoVenda());
+                System.out.println("Quantidade de Estoque: " + produto.quantidade());
+                System.out.println("Quantidade de estoque minima: " + produto.estoqueMinimo());
+
+                System.out.println("========================================");
+            }
+        }
 
     }
 
